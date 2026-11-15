@@ -46,10 +46,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.R
 import com.example.data.legal.OfficialLegalSources
-import com.example.ui.theme.ChromeBlueAccent
-import com.example.ui.theme.ChromeSuccess
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.LexThemeTokens
 import com.example.viewmodel.AppNavigationScreen
 import com.example.viewmodel.LexViewModel
 
@@ -99,7 +103,7 @@ fun AcademiaLexIaScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(ref, fontSize = 11.sp, color = ChromeBlueAccent, fontWeight = FontWeight.SemiBold)
+                        Text(ref, fontSize = 11.sp, color = LexThemeTokens.blueText, fontWeight = FontWeight.SemiBold)
                         OutlinedButton(onClick = {
                             lexViewModel.sendChatMessage("Explica detalladamente para estudio jurídico: $title ($ref)")
                             lexViewModel.openLexiaChat()
@@ -119,7 +123,7 @@ fun AcademiaLexIaScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("TEST RÁPIDO DE EVALUACIÓN", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = GoldAccent)
+                    Text("TEST RÁPIDO DE EVALUACIÓN", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.goldText)
                     Spacer(modifier = Modifier.height(6.dp))
                     Text("Según el Art. 451 del Código Procesal Civil de Paraguay, ¿cuál es el plazo perentorio para oponer excepciones tras la citación de remate?", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
@@ -130,7 +134,7 @@ fun AcademiaLexIaScreen(
                             shape = RoundedCornerShape(8.dp),
                             border = BorderStroke(
                                 1.dp,
-                                if (quizAnswered == idx) (if (idx == 1) ChromeSuccess else MaterialTheme.colorScheme.error)
+                                if (quizAnswered == idx) (if (idx == 1) LexThemeTokens.successColor else MaterialTheme.colorScheme.error)
                                 else MaterialTheme.colorScheme.outline
                             ),
                             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
@@ -144,7 +148,7 @@ fun AcademiaLexIaScreen(
                             text = if (ans == 1) "¡Correcto! Art. 451 C.P.C.: 5 días perentorios." else "Respuesta correcta: 5 días perentorios (Art. 451 C.P.C.).",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (ans == 1) ChromeSuccess else MaterialTheme.colorScheme.error
+                            color = if (ans == 1) LexThemeTokens.successColor else MaterialTheme.colorScheme.error
                         )
                     }
                 }
@@ -208,29 +212,45 @@ fun PlanesLexIaScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Text("PLANES Y SERVICIOS • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = GoldAccent)
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(14.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Image(
+                    painter = painterResource(
+                        id = if (LexThemeTokens.isDark) R.drawable.lex_banner_chrome else R.drawable.lex_banner_light
+                    ),
+                    contentDescription = "Planes Corporativos LEX IA",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxWidth().height(92.dp)
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Text("PLANES Y SERVICIOS • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.goldText)
             Text("Soluciones para Cada Perfil Jurídico", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
         }
         items(plans) { (name, sub, features) ->
             Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.5f)),
+                border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.6f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.WorkspacePremium, contentDescription = null, tint = GoldAccent)
+                        Icon(Icons.Default.WorkspacePremium, contentDescription = null, tint = LexThemeTokens.goldText)
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text(name, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
-                            Text(sub, fontSize = 11.sp, color = ChromeBlueAccent)
+                            Text(sub, fontSize = 11.sp, color = LexThemeTokens.blueText)
                         }
                     }
                     Spacer(modifier = Modifier.height(10.dp))
                     features.forEach { feat ->
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
-                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = ChromeSuccess, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = LexThemeTokens.successColor, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(feat, fontSize = 12.sp)
                         }
@@ -238,7 +258,7 @@ fun PlanesLexIaScreen(
                     Spacer(modifier = Modifier.height(10.dp))
                     Button(
                         onClick = onOpenPlatformSite,
-                        colors = ButtonDefaults.buttonColors(containerColor = GoldAccent),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -268,36 +288,47 @@ fun ContactoLexIaScreen(
                 border = BorderStroke(1.dp, GoldAccent),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("CANALES INSTITUCIONALES LEX IA PARAGUAY", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = GoldAccent)
-                    Text(OfficialLegalSources.PLATFORM_DOMAIN, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
-                    Text("Plataforma Jurídica Inteligente adaptada íntegramente a la legislación vigente de la República del Paraguay.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Button(
-                        onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(OfficialLegalSources.PLATFORM_URL))) },
-                        colors = ButtonDefaults.buttonColors(containerColor = GoldAccent),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Icon(Icons.Default.OpenInBrowser, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("Visitar ${OfficialLegalSources.PLATFORM_DOMAIN}", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
-                    }
-                    OutlinedButton(onClick = onNavigateToConfig, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
-                        Text("Configurar Perfil y Alertas Legales")
+                Column {
+                    Image(
+                        painter = painterResource(id = R.drawable.lex_office_marble),
+                        contentDescription = "Oficina Institucional LEX IA Paraguay",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(130.dp)
+                            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                    )
+                    Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("CANALES INSTITUCIONALES LEX IA PARAGUAY", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.goldText)
+                        Text(OfficialLegalSources.PLATFORM_DOMAIN, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
+                        Text("Plataforma Jurídica Inteligente adaptada íntegramente a la legislación vigente de la República del Paraguay.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Button(
+                            onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(OfficialLegalSources.PLATFORM_URL))) },
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Default.OpenInBrowser, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Visitar ${OfficialLegalSources.PLATFORM_DOMAIN}", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
+                        }
+                        OutlinedButton(onClick = onNavigateToConfig, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
+                            Text("Configurar Perfil y Alertas Legales")
+                        }
                     }
                 }
             }
         }
 
         item {
-            Text("ENLACES OFICIALES INTEGRADOS EN LEX IA", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = ChromeBlueAccent)
+            Text("ENLACES OFICIALES INTEGRADOS EN LEX IA", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.blueText)
         }
 
         items(OfficialLegalSources.allSources, key = { it.id }) { src ->
             Surface(
                 shape = RoundedCornerShape(10.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
+                color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.fillMaxWidth().clickable {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(src.url)))
@@ -306,9 +337,9 @@ fun ContactoLexIaScreen(
                 Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(src.title, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                        Text(src.url, fontSize = 11.sp, color = ChromeBlueAccent)
+                        Text(src.url, fontSize = 11.sp, color = LexThemeTokens.blueText)
                     }
-                    Icon(Icons.Default.OpenInBrowser, contentDescription = src.title, tint = GoldAccent, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.OpenInBrowser, contentDescription = src.title, tint = LexThemeTokens.goldText, modifier = Modifier.size(18.dp))
                 }
             }
         }

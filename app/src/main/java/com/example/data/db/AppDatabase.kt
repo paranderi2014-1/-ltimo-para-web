@@ -219,7 +219,7 @@ data class UserPreferencesEntity(
     val alertsEnabled: Boolean = true,
     val alertSchedule: String = "07:01, 09:30 y 13:01 hs (PY)",
     val daysAdvanceWarning: Int = 3,
-    val useDarkTheme: Boolean = true
+    val useDarkTheme: Boolean = false
 )
 
 @Dao

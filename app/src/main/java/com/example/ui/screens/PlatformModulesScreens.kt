@@ -50,10 +50,15 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.R
 import com.example.data.legal.OfficialLegalSources
 import com.example.data.model.LegalFaculty
-import com.example.ui.theme.ChromeBlueAccent
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.LexThemeTokens
 import com.example.viewmodel.AppNavigationScreen
 import com.example.viewmodel.LexUiState
 import com.example.viewmodel.LexViewModel
@@ -175,7 +180,7 @@ fun DocumentosLexIaScreen(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(tpl.title, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     }
-                    Text(tpl.norm, fontSize = 11.sp, color = ChromeBlueAccent, fontWeight = FontWeight.SemiBold)
+                    Text(tpl.norm, fontSize = 11.sp, color = LexThemeTokens.blueText, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(tpl.summary, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -233,31 +238,51 @@ fun GestionProfesionalScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item {
-            Text(
-                text = "GESTIÓN PROFESIONAL LEX IA • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                color = GoldAccent
-            )
-            Text("Organización Integral del Estudio Jurídico", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
-            Text("Accedé al entorno completo de casos, agenda judicial, contactos, métricas y time-tracking.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column {
+                    Image(
+                        painter = painterResource(id = R.drawable.lex_office_marble),
+                        contentDescription = "Gestión Estudio Jurídico LEX IA",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(115.dp)
+                            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                    )
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = "GESTIÓN PROFESIONAL LEX IA • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = LexThemeTokens.goldText
+                        )
+                        Text("Organización Integral del Estudio Jurídico", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
+                        Text("Accedé al entorno completo de casos, agenda judicial, contactos, métricas y time-tracking.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
         }
 
         items(items) { (title, desc, route) ->
             Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.fillMaxWidth().clickable { lexViewModel.navigateTo(route) }
             ) {
                 Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.FolderOpen, contentDescription = null, tint = GoldAccent)
+                    Icon(Icons.Default.FolderOpen, contentDescription = null, tint = LexThemeTokens.goldText)
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(title, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                         Text(desc, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = ChromeBlueAccent)
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = LexThemeTokens.blueText)
                 }
             }
         }

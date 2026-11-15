@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,13 +9,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -24,11 +30,16 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.legal.OfficialLegalSources
 import com.example.ui.theme.ChromeBorder
 import com.example.ui.theme.ChromeSilverBright
@@ -42,6 +53,9 @@ import com.example.ui.theme.NavySurfaceContainer
 @Composable
 fun LexTopBar(
     sectionTitle: String = "Inicio",
+    isDarkTheme: Boolean = false,
+    onToggleTheme: (() -> Unit)? = null,
+    onManualClick: (() -> Unit)? = null,
     onMenuClick: (() -> Unit)? = null,
     onInfoClick: () -> Unit,
     onHomeClick: (() -> Unit)? = null,
@@ -78,6 +92,17 @@ fun LexTopBar(
                             tint = ChromeSilverBright
                         )
                     }
+                } else {
+                    Image(
+                        painter = painterResource(id = R.drawable.lex_emblem_scale),
+                        contentDescription = "Emblema LEX IA Paraguay",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .padding(end = 4.dp)
+                            .size(30.dp)
+                            .clip(CircleShape)
+                            .border(1.dp, GoldAccent, CircleShape)
+                    )
                 }
             }
         },
@@ -87,8 +112,8 @@ fun LexTopBar(
                     Text(
                         text = "LEX IA",
                         fontWeight = FontWeight.Black,
-                        fontSize = 16.sp,
-                        letterSpacing = 1.sp,
+                        fontSize = 15.sp,
+                        letterSpacing = 0.8.sp,
                         color = ChromeSilverBright
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -109,7 +134,7 @@ fun LexTopBar(
                     }
                 }
                 Text(
-                    text = "${OfficialLegalSources.PLATFORM_DOMAIN} • Legislación PY",
+                    text = OfficialLegalSources.PLATFORM_DOMAIN,
                     fontSize = 10.sp,
                     color = ChromeSilverMuted,
                     maxLines = 1,
@@ -118,6 +143,39 @@ fun LexTopBar(
             }
         },
         actions = {
+            if (onToggleTheme != null) {
+                Surface(
+                    shape = CircleShape,
+                    color = if (isDarkTheme) NavySurfaceContainer else Color.White,
+                    border = BorderStroke(1.dp, GoldAccent),
+                    modifier = Modifier.padding(end = 2.dp)
+                ) {
+                    IconButton(
+                        onClick = onToggleTheme,
+                        modifier = Modifier
+                            .size(36.dp)
+                            .testTag("btn_top_theme_toggle")
+                    ) {
+                        Icon(
+                            imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            contentDescription = if (isDarkTheme) "Cambiar a Modo Claro" else "Cambiar a Modo Oscuro",
+                            tint = if (isDarkTheme) GoldLight else NavyDarkSurface,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+            }
+
+            if (onManualClick != null) {
+                IconButton(onClick = onManualClick, modifier = Modifier.testTag("btn_top_manual")) {
+                    Icon(
+                        imageVector = Icons.Default.MenuBook,
+                        contentDescription = "Manual de Instrucciones y Funciones",
+                        tint = GoldLight
+                    )
+                }
+            }
+
             if (onHistoryClick != null) {
                 IconButton(onClick = onHistoryClick, modifier = Modifier.testTag("btn_top_history")) {
                     Icon(

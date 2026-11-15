@@ -62,8 +62,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.db.LegalContactEntity
 import com.example.data.legal.OfficialLegalSources
-import com.example.ui.theme.ChromeBlueAccent
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.LexThemeTokens
 import com.example.viewmodel.WorkspaceViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -112,7 +112,7 @@ fun ContactosScreen(
                     text = "DIRECTORIO JURÍDICO LEX IA • ${OfficialLegalSources.PLATFORM_DOMAIN}",
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
-                    color = GoldAccent
+                    color = LexThemeTokens.goldText
                 )
                 Text(
                     text = "Clientes, Juzgados, Fiscalías y Colegas",
@@ -177,7 +177,7 @@ fun ContactosScreen(
                                         text = contact.role.uppercase(),
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = GoldAccent,
+                                        color = LexThemeTokens.goldText,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                     )
                                 }
@@ -190,7 +190,7 @@ fun ContactosScreen(
                             }
                             Spacer(modifier = Modifier.height(6.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Default.Person, contentDescription = null, tint = ChromeBlueAccent, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Default.Person, contentDescription = null, tint = LexThemeTokens.blueText, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(contact.fullName, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                             }
@@ -198,7 +198,7 @@ fun ContactosScreen(
                                 Text(
                                     text = listOf(contact.organization, contact.matriculaOrRuc).filter { it.isNotBlank() }.joinToString(" • "),
                                     fontSize = 11.sp,
-                                    color = ChromeBlueAccent
+                                    color = LexThemeTokens.blueText
                                 )
                             }
                             if (contact.address.isNotBlank()) {

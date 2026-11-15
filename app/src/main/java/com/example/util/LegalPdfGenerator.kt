@@ -9,6 +9,7 @@ import android.graphics.pdf.PdfDocument
 import androidx.core.content.FileProvider
 import com.example.data.db.LegalCaseEntity
 import com.example.data.legal.LegalEngine
+import com.example.data.legal.LegalManualData
 import com.example.data.legal.OfficialLegalSources
 import com.example.data.model.FeeCalculationResult
 import com.example.data.model.LaborSettlementResult
@@ -301,6 +302,69 @@ object LegalPdfGenerator {
                     "Plataforma: ${OfficialLegalSources.PLATFORM_DOMAIN}",
                     "Total Expedientes: ${cases.size}"
                 )
+            )
+        } finally {
+            runCatching { pdfDocument.close() }
+        }
+        return outFile
+    }
+
+    fun generateManualPdf(context: Context): File {
+        val safeName = "LEX_IA_Manual_Completo_${System.currentTimeMillis()}.pdf"
+        val outFile = File(getReportsDir(context), safeName)
+        val pdfDocument = PdfDocument()
+        try {
+            val chunks = LegalManualData.sections.chunked(2)
+            chunks.forEachIndexed { pageIdx, group ->
+                val pageInfo = PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, pageIdx + 1).create()
+                val page = pdfDocument.startPage(pageInfo)
+                val canvas = page.canvas
+
+                drawHeader(
+                    canvas = canvas,
+                    title = "MANUAL DE INSTRUCCIONES Y FUNCIONES",
+                    subtitle = "Guía Completa LEX IA Paraguay (${OfficialLegalSources.PLATFORM_DOMAIN}) — Pág. ${pageIdx + 1}/${chunks.size}"
+                )
+
+                var y = 152f
+                group.forEach { sec ->
+                    if (y < PAGE_HEIGHT - 120f) {
+                        y = drawSectionTitle(canvas, "${sec.number}. ${sec.title.uppercase()} (${sec.routeHint})", y)
+                        y = drawWrappedParagraph(canvas, "Significado: ${sec.meaning}", y)
+                        y += 3f
+                        sec.containsList.take(2).forEach { item ->
+                            if (y < PAGE_HEIGHT - 80f) {
+                                y = drawWrappedParagraph(canvas, "• Contiene: $item", y)
+                            }
+                        }
+                        sec.howToUseSteps.take(2).forEachIndexed { sIdx, step ->
+                            if (y < PAGE_HEIGHT - 75f) {
+                                y = drawWrappedParagraph(canvas, "Paso ${sIdx + 1}: $step", y)
+                            }
+                        }
+                        y = drawWrappedParagraph(canvas, "Base normativa: ${sec.legalBasis}", y + 2f)
+                        y += 14f
+                    }
+                }
+
+                drawFooter(canvas)
+                pdfDocument.finishPage(page)
+            }
+
+            FileOutputStream(outFile).use { fos ->
+                pdfDocument.writeTo(fos)
+            }
+        } catch (_: IllegalStateException) {
+            writeMinimalTextPdf(
+                outFile = outFile,
+                title = "MANUAL COMPLETO DE FUNCIONES - LEX IA PARAGUAY",
+                lines = LegalManualData.sections.map { "${it.number}. ${it.title} (${it.routeHint})" }
+            )
+        } catch (_: UnsatisfiedLinkError) {
+            writeMinimalTextPdf(
+                outFile = outFile,
+                title = "MANUAL COMPLETO DE FUNCIONES - LEX IA PARAGUAY",
+                lines = LegalManualData.sections.map { "${it.number}. ${it.title}" }
             )
         } finally {
             runCatching { pdfDocument.close() }

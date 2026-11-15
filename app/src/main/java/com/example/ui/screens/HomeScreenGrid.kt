@@ -3,10 +3,12 @@ package com.example.ui.screens
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,6 +23,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -32,40 +35,49 @@ import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Store
+import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.WorkspacePremium
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.db.UserPreferencesEntity
 import com.example.data.legal.OfficialLegalSources
 import com.example.data.model.LegalFaculty
 import com.example.ui.components.LandingLexiaHeroChatCard
 import com.example.ui.components.LandingLiveFeeCalculatorCard
-import com.example.ui.theme.ChromeBlueAccent
 import com.example.ui.theme.ChromeBorder
 import com.example.ui.theme.ChromeSilverBright
 import com.example.ui.theme.ChromeSilverSatin
 import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.GoldLight
+import com.example.ui.theme.LexThemeTokens
 import com.example.ui.theme.NavyDarkSurface
 import com.example.ui.theme.NavySurfaceContainer
 import com.example.viewmodel.AppNavigationScreen
@@ -92,15 +104,17 @@ fun HomeScreenGrid(
 ) {
     val context = LocalContext.current
     val isProfessional = preferences.profileMode.equals("Profesional", ignoreCase = true)
+    val isDark = LexThemeTokens.isDark
 
     val quickCards = listOf(
         Triple("LEX IA Tablero", "Resumen de casos activos", AppNavigationScreen.Dashboard to Icons.Default.Dashboard),
         Triple("LEX IA Base Legal", "Leyes y portales oficiales PY", AppNavigationScreen.BaseLegal to Icons.Default.AccountBalance),
-        Triple("LEX IA Documentos", "Contratos y notas SEDECO", AppNavigationScreen.Documentos to Icons.Default.Description),
+        Triple("LEX IA Manual de Uso", "Guía y funciones paso a paso", AppNavigationScreen.Manual to Icons.Default.MenuBook),
         Triple("LEX IA Calendario", "Audiencias y vencimientos", AppNavigationScreen.CalendarioJudicial to Icons.Default.CalendarMonth)
     )
 
     val platformModules = listOf(
+        PlatformModuleCardData("manual", "LEX IA Manual Completo", "Instrucciones y guía (/manual)", Icons.Default.MenuBook, AppNavigationScreen.Manual, false),
         PlatformModuleCardData("dashboard", "LEX IA Tablero de Casos", "KPIs y vencimientos (/dashboard)", Icons.Default.Dashboard, AppNavigationScreen.Dashboard, true),
         PlatformModuleCardData("expedientes", "LEX IA Expedientes", "Búsqueda y filtros (/expedientes)", Icons.Default.FolderOpen, AppNavigationScreen.Expedientes, true),
         PlatformModuleCardData("base_legal", "LEX IA Base de Leyes", "Corpus y 8 portales (/base-legal)", Icons.Default.AccountBalance, AppNavigationScreen.BaseLegal, false),
@@ -126,64 +140,118 @@ fun HomeScreenGrid(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // 1. Hero Institucional Compacto (www.lexiapy.com)
+        // 1. Corporate Hero Showcase (www.lexiapy.com — Adaptive Light/Dark Banner + Portal Seguro Status)
         item(span = { GridItemSpan(2) }) {
-            Surface(
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.65f)),
+                border = BorderStroke(1.dp, if (isDark) GoldAccent.copy(alpha = 0.7f) else MaterialTheme.colorScheme.outline),
+                elevation = CardDefaults.cardElevation(defaultElevation = if (isDark) 4.dp else 2.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(
-                    modifier = Modifier
-                        .background(
-                            Brush.linearGradient(listOf(NavyDarkSurface, NavySurfaceContainer))
-                        )
-                        .padding(16.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "PLATAFORMA JURÍDICA • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.4.sp,
-                            color = GoldLight
-                        )
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = Color.White.copy(alpha = 0.1f),
-                            border = BorderStroke(0.5.dp, GoldAccent)
-                        ) {
-                            Text(
-                                text = "Perfil ${preferences.profileMode}",
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = GoldLight,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                Column {
+                    // Corporate banner image matching Light/Dark mode
+                    Image(
+                        painter = painterResource(
+                            id = if (isDark) R.drawable.lex_banner_chrome else R.drawable.lex_banner_light
+                        ),
+                        contentDescription = "Identidad Corporativa LEX IA Paraguay",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(104.dp)
+                    )
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                Brush.linearGradient(listOf(NavyDarkSurface, NavySurfaceContainer))
                             )
+                            .padding(16.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(20.dp),
+                                color = Color.White.copy(alpha = 0.12f),
+                                border = BorderStroke(0.5.dp, GoldAccent)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                ) {
+                                    Icon(Icons.Default.VerifiedUser, contentDescription = null, tint = GoldLight, modifier = Modifier.size(12.dp))
+                                    Spacer(modifier = Modifier.width(5.dp))
+                                    Text(
+                                        text = "Portal Seguro Judicial",
+                                        fontSize = 9.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = GoldLight
+                                    )
+                                }
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(7.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(0xFF34D399))
+                                )
+                                Spacer(modifier = Modifier.width(5.dp))
+                                Text(
+                                    text = "Tiempo real • ${preferences.profileMode}",
+                                    fontSize = 9.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = ChromeSilverBright
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = "Tu espacio jurídico paraguayo, en un solo lugar.",
+                            fontSize = 19.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = ChromeSilverBright
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Consultá a Lexia IA, calculá honorarios Ley 1376/88 en vivo y gestioná expedientes con respaldo oficial del BACN, PJ y CSJ.",
+                            fontSize = 11.5.sp,
+                            lineHeight = 16.sp,
+                            color = ChromeSilverSatin
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(
+                                onClick = { viewModel.openLexiaChat() },
+                                colors = ButtonDefaults.buttonColors(containerColor = GoldAccent),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text("Abrir Chat Lexia", color = NavyDarkSurface, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                            }
+                            OutlinedButton(
+                                onClick = { viewModel.navigateTo(AppNavigationScreen.Manual) },
+                                border = BorderStroke(1.dp, GoldLight),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.weight(1f).testTag("btn_hero_open_manual")
+                            ) {
+                                Icon(Icons.Default.MenuBook, contentDescription = null, tint = GoldLight, modifier = Modifier.size(15.dp))
+                                Spacer(modifier = Modifier.width(5.dp))
+                                Text("Manual de Uso", color = GoldLight, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                            }
                         }
                     }
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = "Tu espacio jurídico paraguayo, en tiempo real.",
-                        fontSize = 19.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = ChromeSilverBright
-                    )
-                    Text(
-                        text = "Consultá a Lexia IA, calculá honorarios Ley 1376/88 en vivo y gestioná tus expedientes con respaldo oficial del BACN, PJ y CSJ.",
-                        fontSize = 11.5.sp,
-                        lineHeight = 16.sp,
-                        color = ChromeSilverSatin
-                    )
                 }
             }
         }
 
-        // 2. Chat Principal Lexia IA (Casi toda la pantalla inicial)
+        // 2. Chat Principal Lexia IA
         item(span = { GridItemSpan(2) }) {
             LandingLexiaHeroChatCard(
                 uiState = uiState,
@@ -200,10 +268,59 @@ fun HomeScreenGrid(
             )
         }
 
-        // 4. Acceso Rápido
+        // 4. Showcase Empresarial LEX IA (Imagen de Estudio Jurídico)
+        item(span = { GridItemSpan(2) }) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                elevation = CardDefaults.cardElevation(defaultElevation = if (isDark) 3.dp else 1.5.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { viewModel.navigateTo(AppNavigationScreen.Dashboard) }
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.lex_office_marble),
+                        contentDescription = "Despacho Jurídico Corporativo LEX IA",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(width = 96.dp, height = 82.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "SUITE EMPRESARIAL • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = LexThemeTokens.goldText
+                        )
+                        Text(
+                            text = "Estudio Jurídico Digital Paraguay",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "Tablero de casos, vencimientos CSJ, directorio, calendario judicial y reportes PDF.",
+                            fontSize = 11.sp,
+                            lineHeight = 15.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = LexThemeTokens.goldText)
+                }
+            }
+        }
+
+        // 5. Acceso Rápido
         item(span = { GridItemSpan(2) }) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -211,12 +328,12 @@ fun HomeScreenGrid(
                     text = "ACCESO RÁPIDO LEX IA",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = GoldAccent,
+                    color = LexThemeTokens.goldText,
                     letterSpacing = 1.sp
                 )
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    color = MaterialTheme.colorScheme.surface,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier
                         .clickable { viewModel.openCalculationHistory() }
@@ -226,9 +343,9 @@ fun HomeScreenGrid(
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Default.History, contentDescription = "Historial", tint = GoldAccent, modifier = Modifier.size(13.dp))
+                        Icon(Icons.Default.History, contentDescription = "Historial", tint = LexThemeTokens.goldText, modifier = Modifier.size(13.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Historial Room", fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Historial Room", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }
@@ -236,29 +353,36 @@ fun HomeScreenGrid(
 
         items(quickCards) { (title, sub, routePair) ->
             Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = RoundedCornerShape(13.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                elevation = CardDefaults.cardElevation(defaultElevation = if (isDark) 2.dp else 1.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { viewModel.navigateTo(routePair.first) }
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
-                    Icon(routePair.second, contentDescription = title, tint = GoldAccent, modifier = Modifier.size(22.dp))
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(title, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Surface(
+                        shape = RoundedCornerShape(9.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(routePair.second, contentDescription = title, tint = LexThemeTokens.goldText, modifier = Modifier.padding(6.dp))
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(title, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     Text(sub, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                 }
             }
         }
 
-        // 5. Módulos Integrados del Ecosistema LEX IA
+        // 6. Módulos Integrados del Ecosistema LEX IA
         item(span = { GridItemSpan(2) }) {
             Text(
                 text = "MÓDULOS INTEGRADOS (${platformModules.size})",
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                color = ChromeBlueAccent,
+                color = LexThemeTokens.blueText,
                 letterSpacing = 1.sp,
                 modifier = Modifier.padding(top = 6.dp)
             )
@@ -266,9 +390,10 @@ fun HomeScreenGrid(
 
         items(platformModules, key = { it.id }) { mod ->
             Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = RoundedCornerShape(13.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                elevation = CardDefaults.cardElevation(defaultElevation = if (isDark) 2.dp else 1.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { viewModel.navigateTo(mod.route) }
@@ -280,23 +405,23 @@ fun HomeScreenGrid(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(mod.icon, contentDescription = mod.title, tint = GoldAccent, modifier = Modifier.size(20.dp))
-                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = ChromeBlueAccent, modifier = Modifier.size(14.dp))
+                        Icon(mod.icon, contentDescription = mod.title, tint = LexThemeTokens.goldText, modifier = Modifier.size(20.dp))
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = LexThemeTokens.blueText, modifier = Modifier.size(14.dp))
                     }
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(mod.title, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    Text(mod.title, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
                     Text(mod.description, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                 }
             }
         }
 
-        // 6. Las 12 Facultades Legales LEX IA (Preservadas al 100%)
+        // 7. Las 12 Facultades Legales LEX IA
         item(span = { GridItemSpan(2) }) {
             Text(
                 text = "LAS 12 FACULTADES ESPECIALIZADAS LEX IA",
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                color = GoldAccent,
+                color = LexThemeTokens.goldText,
                 letterSpacing = 1.sp,
                 modifier = Modifier.padding(top = 6.dp)
             )
@@ -305,17 +430,18 @@ fun HomeScreenGrid(
         items(LegalFaculty.entries, key = { it.code }) { faculty ->
             FacultyGridItem(
                 faculty = faculty,
+                isDark = isDark,
                 onClick = { viewModel.openFaculty(faculty) }
             )
         }
 
-        // 7. Fuentes Oficiales de Paraguay (8 enlaces requeridos)
+        // 8. Fuentes Oficiales de Paraguay (8 enlaces requeridos)
         item(span = { GridItemSpan(2) }) {
             Text(
                 text = "FUENTES OFICIALES DE LEGISLACIÓN PARAGUAYA",
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                color = ChromeBlueAccent,
+                color = LexThemeTokens.blueText,
                 letterSpacing = 1.sp,
                 modifier = Modifier.padding(top = 6.dp)
             )
@@ -323,9 +449,10 @@ fun HomeScreenGrid(
 
         items(OfficialLegalSources.allSources, key = { it.id }) { src ->
             Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                elevation = CardDefaults.cardElevation(defaultElevation = if (isDark) 2.dp else 1.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
@@ -339,17 +466,17 @@ fun HomeScreenGrid(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(src.category.uppercase(), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = GoldAccent)
-                        Icon(Icons.Default.OpenInBrowser, contentDescription = src.title, tint = ChromeBlueAccent, modifier = Modifier.size(14.dp))
+                        Text(src.category.uppercase(), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.goldText)
+                        Icon(Icons.Default.OpenInBrowser, contentDescription = src.title, tint = LexThemeTokens.blueText, modifier = Modifier.size(14.dp))
                     }
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text(src.shortName, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    Text(src.shortName, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
                     Text(src.url.removePrefix("https://"), fontSize = 9.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                 }
             }
         }
 
-        // 8. Footer Institucional www.lexiapy.com
+        // 9. Footer Institucional www.lexiapy.com
         item(span = { GridItemSpan(2) }) {
             Surface(
                 shape = RoundedCornerShape(12.dp),
@@ -373,7 +500,7 @@ fun HomeScreenGrid(
                         color = GoldLight
                     )
                     Text(
-                        text = "Ecosistema jurídico en tiempo real anclado a BACN, Poder Judicial y CSJ • Supervisión Humana Primero",
+                        text = "Ecosistema jurídico empresarial en tiempo real anclado a BACN, Poder Judicial y CSJ • Supervisión Humana Primero",
                         fontSize = 10.sp,
                         color = ChromeSilverSatin
                     )
@@ -386,12 +513,14 @@ fun HomeScreenGrid(
 @Composable
 private fun FacultyGridItem(
     faculty: LegalFaculty,
+    isDark: Boolean,
     onClick: () -> Unit
 ) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         shape = RoundedCornerShape(14.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isDark) 2.dp else 1.dp),
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
@@ -410,7 +539,7 @@ private fun FacultyGridItem(
             ) {
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = NavySurfaceContainer,
+                    color = if (isDark) NavySurfaceContainer else MaterialTheme.colorScheme.primaryContainer,
                     modifier = Modifier
                         .size(36.dp)
                         .border(1.dp, GoldAccent.copy(alpha = 0.7f), RoundedCornerShape(10.dp))
@@ -418,7 +547,7 @@ private fun FacultyGridItem(
                     Icon(
                         imageVector = faculty.icon,
                         contentDescription = faculty.title,
-                        tint = GoldLight,
+                        tint = LexThemeTokens.goldText,
                         modifier = Modifier.padding(8.dp)
                     )
                 }
@@ -426,14 +555,14 @@ private fun FacultyGridItem(
                 if (faculty.badge.isNotEmpty()) {
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = MaterialTheme.colorScheme.surface,
+                        color = LexThemeTokens.subtleContainer,
                         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outline)
                     ) {
                         Text(
                             text = faculty.badge,
                             fontSize = 9.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = ChromeBlueAccent,
+                            color = LexThemeTokens.blueText,
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
                         )
                     }
@@ -463,7 +592,7 @@ private fun FacultyGridItem(
                 text = faculty.normReference,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Medium,
-                color = GoldAccent,
+                color = LexThemeTokens.goldText,
                 maxLines = 1
             )
         }

@@ -38,6 +38,12 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.R
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.School
@@ -98,6 +104,7 @@ fun LexDrawerContent(
     val platformItems = listOf(
         DrawerNavItem("Inicio LEX IA", Icons.Default.Home, AppNavigationScreen.HomeGrid, "nav_inicio"),
         DrawerNavItem("Asistente IA Lexia", Icons.Default.AutoAwesome, AppNavigationScreen.LexiaChat, "nav_asistente"),
+        DrawerNavItem("Manual de Uso (/manual)", Icons.Default.MenuBook, AppNavigationScreen.Manual, "nav_manual"),
         DrawerNavItem("Documentos LEX IA", Icons.Default.Description, AppNavigationScreen.Documentos, "nav_documentos"),
         DrawerNavItem("Base de Leyes (/base-legal)", Icons.Default.AccountBalance, AppNavigationScreen.BaseLegal, "nav_base_legal"),
         DrawerNavItem("Historial Room", Icons.Default.History, AppNavigationScreen.CalculationHistory, "nav_historial")
@@ -151,19 +158,15 @@ fun LexDrawerContent(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.clickable { onNavigate(AppNavigationScreen.HomeGrid) }
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = NavySurfaceContainer,
-                        border = BorderStroke(1.dp, GoldAccent),
-                        modifier = Modifier.size(40.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Balance,
-                            contentDescription = "LEX IA Paraguay",
-                            tint = GoldAccent,
-                            modifier = Modifier.padding(8.dp)
-                        )
-                    }
+                    Image(
+                        painter = painterResource(id = R.drawable.lex_emblem_scale),
+                        contentDescription = "LEX IA Paraguay",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .border(1.5.dp, GoldAccent, CircleShape)
+                    )
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(

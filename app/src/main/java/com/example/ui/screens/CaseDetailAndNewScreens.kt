@@ -60,9 +60,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.db.LegalCaseEntity
 import com.example.data.legal.OfficialLegalSources
-import com.example.ui.theme.ChromeBlueAccent
 import com.example.ui.theme.ChromeError
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.LexThemeTokens
 import com.example.viewmodel.AiQueryUiState
 import com.example.viewmodel.LegalAiViewModel
 import com.example.viewmodel.WorkspaceViewModel
@@ -146,7 +146,7 @@ fun DetalleCasoScreen(
                         fontWeight = FontWeight.ExtraBold
                     )
                     Spacer(modifier = Modifier.height(6.dp))
-                    Text("Fuero: ${caseEntity.fuero} • Circunscripción: ${caseEntity.circunscripcion}", fontSize = 12.sp, color = ChromeBlueAccent)
+                    Text("Fuero: ${caseEntity.fuero} • Circunscripción: ${caseEntity.circunscripcion}", fontSize = 12.sp, color = LexThemeTokens.blueText)
                     Text("${caseEntity.juzgado} (${caseEntity.secretaria})", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(modifier = Modifier.height(10.dp))
                     HorizontalDivider()
@@ -158,7 +158,7 @@ fun DetalleCasoScreen(
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text("Próximo Vencimiento", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text("${caseEntity.proximoVencimiento} (${caseEntity.diasRestantes}d)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = GoldAccent)
+                            Text("${caseEntity.proximoVencimiento} (${caseEntity.diasRestantes}d)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.goldText)
                         }
                     }
                 }
@@ -208,7 +208,7 @@ fun DetalleCasoScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("HECHOS Y SÍNTESIS JURÍDICA", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = GoldAccent)
+                    Text("HECHOS Y SÍNTESIS JURÍDICA", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.goldText)
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(caseEntity.resumenHechos, fontSize = 12.sp, lineHeight = 18.sp)
                     Spacer(modifier = Modifier.height(8.dp))
@@ -232,7 +232,7 @@ fun DetalleCasoScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("DOCUMENTOS ASOCIADOS (${docs.size})", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = ChromeBlueAccent)
+                        Text("DOCUMENTOS ASOCIADOS (${docs.size})", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.blueText)
                         TextButton(onClick = { showAddDocDialog = true }) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                             Text("Adjuntar", fontSize = 11.sp)
@@ -246,7 +246,7 @@ fun DetalleCasoScreen(
                                 modifier = Modifier.padding(vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(Icons.Default.Description, contentDescription = null, tint = GoldAccent, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Default.Description, contentDescription = null, tint = LexThemeTokens.goldText, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(doc, fontSize = 12.sp)
                             }
@@ -270,7 +270,7 @@ fun DetalleCasoScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("TAREAS Y DILIGENCIAS (${tasks.size})", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = ChromeBlueAccent)
+                        Text("TAREAS Y DILIGENCIAS (${tasks.size})", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.blueText)
                         TextButton(onClick = { showAddTaskDialog = true }) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                             Text("Agregar", fontSize = 11.sp)
@@ -284,7 +284,7 @@ fun DetalleCasoScreen(
                                 modifier = Modifier.padding(vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(Icons.Default.CheckCircle, contentDescription = null, tint = ChromeBlueAccent, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Default.CheckCircle, contentDescription = null, tint = LexThemeTokens.blueText, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(task, fontSize = 12.sp)
                             }
@@ -414,7 +414,7 @@ fun NuevoCasoScreen(
                 text = "REGISTRO DE NUEVO EXPEDIENTE • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
-                color = GoldAccent
+                color = LexThemeTokens.goldText
             )
             Text(
                 text = "Alta de Caso Legal y Documentos",

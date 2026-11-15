@@ -58,10 +58,9 @@ import androidx.compose.ui.unit.sp
 import com.example.data.db.JudicialEventEntity
 import com.example.data.db.LegalCaseEntity
 import com.example.data.legal.OfficialLegalSources
-import com.example.ui.theme.ChromeBlueAccent
 import com.example.ui.theme.ChromeError
-import com.example.ui.theme.ChromeSuccess
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.LexThemeTokens
 import com.example.viewmodel.WorkspaceViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -101,7 +100,7 @@ fun CalendarioJudicialScreen(
                     text = "CALENDARIO JUDICIAL LEX IA • ${OfficialLegalSources.PLATFORM_DOMAIN}",
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
-                    color = GoldAccent
+                    color = LexThemeTokens.goldText
                 )
                 Text(
                     text = "Audiencias y Vencimientos Procesales",
@@ -131,9 +130,9 @@ fun CalendarioJudicialScreen(
                 items(filtered, key = { it.id }) { ev ->
                     val badgeColor = when (ev.eventType.lowercase()) {
                         "vencimiento" -> ChromeError
-                        "audiencia" -> GoldAccent
-                        "diligencia" -> ChromeBlueAccent
-                        else -> ChromeSuccess
+                        "audiencia" -> LexThemeTokens.goldText
+                        "diligencia" -> LexThemeTokens.blueText
+                        else -> LexThemeTokens.successColor
                     }
                     Card(
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -184,10 +183,10 @@ fun CalendarioJudicialScreen(
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Default.CalendarMonth, contentDescription = null, modifier = Modifier.size(13.dp), tint = GoldAccent)
+                                    Icon(Icons.Default.CalendarMonth, contentDescription = null, modifier = Modifier.size(13.dp), tint = LexThemeTokens.goldText)
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text("${ev.dateStr} • ", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                                    Icon(Icons.Default.Schedule, contentDescription = null, modifier = Modifier.size(13.dp), tint = ChromeBlueAccent)
+                                    Icon(Icons.Default.Schedule, contentDescription = null, modifier = Modifier.size(13.dp), tint = LexThemeTokens.blueText)
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(ev.timeStr, fontSize = 11.sp)
                                 }

@@ -181,6 +181,21 @@ class ExampleUnitTest {
         assertTrue(links.any { it.url == com.example.data.legal.OfficialLegalSources.URL_CSJ_INGRESOS })
         assertTrue(links.any { it.url == com.example.data.legal.OfficialLegalSources.URL_CSJ_GESTION })
     }
+
+    @Test
+    fun testCompleteLegalManualData() {
+        val sections = com.example.data.legal.LegalManualData.sections
+        assertEquals(8, sections.size)
+        assertTrue(sections.all { it.meaning.isNotBlank() && it.containsList.isNotEmpty() && it.howToUseSteps.isNotEmpty() })
+        val allHints = sections.joinToString(" ") { it.routeHint }
+        assertTrue(allHints.contains("/dashboard"))
+        assertTrue(allHints.contains("/expedientes"))
+        assertTrue(allHints.contains("/base-legal"))
+        assertTrue(allHints.contains("/calendario"))
+        assertTrue(allHints.contains("/contactos"))
+        assertTrue(allHints.contains("/reportes"))
+        assertTrue(allHints.contains("/configuracion"))
+    }
 }
 
 

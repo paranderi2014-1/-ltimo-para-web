@@ -49,10 +49,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.db.LegalCaseEntity
 import com.example.data.legal.OfficialLegalSources
-import com.example.ui.theme.ChromeBlueAccent
 import com.example.ui.theme.ChromeError
-import com.example.ui.theme.ChromeSuccess
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.LexThemeTokens
 
 @Composable
 fun ExpedientesScreen(
@@ -94,7 +93,7 @@ fun ExpedientesScreen(
                     text = "LISTA DE EXPEDIENTES LEX IA • ${OfficialLegalSources.PLATFORM_DOMAIN}",
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
-                    color = GoldAccent
+                    color = LexThemeTokens.goldText
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 OutlinedTextField(
@@ -201,8 +200,8 @@ private fun ExpedienteWorkspaceCard(
 ) {
     val riskColor = when (item.riesgoNivel.lowercase()) {
         "alto" -> ChromeError
-        "medio" -> GoldAccent
-        else -> ChromeSuccess
+        "medio" -> LexThemeTokens.goldText
+        else -> LexThemeTokens.successColor
     }
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -252,7 +251,7 @@ private fun ExpedienteWorkspaceCard(
                         Text(
                             text = item.fuero,
                             fontSize = 10.sp,
-                            color = ChromeBlueAccent,
+                            color = LexThemeTokens.blueText,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
                     }
@@ -289,7 +288,7 @@ private fun ExpedienteWorkspaceCard(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = "Abrir detalle",
-                    tint = GoldAccent,
+                    tint = LexThemeTokens.goldText,
                     modifier = Modifier.size(18.dp)
                 )
             }

@@ -86,4 +86,12 @@ class ExampleRobolectricTest {
             db.close()
         }
     }
+
+    @Test
+    fun `generate manual pdf report creates valid file`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val manualPdf = LegalPdfGenerator.generateManualPdf(context)
+        assertTrue(manualPdf.exists())
+        assertTrue(manualPdf.length() > 100L)
+    }
 }

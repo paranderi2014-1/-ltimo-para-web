@@ -62,6 +62,7 @@ import com.example.ui.screens.HonorariosScreen
 import com.example.ui.screens.JurisprudenciaScreen
 import com.example.ui.screens.LexiaChatScreen
 import com.example.ui.screens.LexiaLiveScreen
+import com.example.ui.screens.ManualScreen
 import com.example.ui.screens.MarketplaceLexIaScreen
 import com.example.ui.screens.NuevoCasoScreen
 import com.example.ui.screens.OtherFacultiesScreen
@@ -188,6 +189,9 @@ fun LexApp(
                     else -> {
                         LexTopBar(
                             sectionTitle = uiState.currentNavigation.breadcrumbLabel,
+                            isDarkTheme = preferences.useDarkTheme,
+                            onToggleTheme = { workspaceViewModel.toggleDarkTheme() },
+                            onManualClick = { viewModel.navigateTo(AppNavigationScreen.Manual) },
                             onMenuClick = { coroutineScope.launch { drawerState.open() } },
                             onInfoClick = { viewModel.setShowInfoDialog(true) },
                             onHomeClick = if (uiState.currentNavigation is AppNavigationScreen.HomeGrid) null else {
@@ -226,7 +230,8 @@ fun LexApp(
                             LexiaChatScreen(
                                 uiState = uiState,
                                 viewModel = viewModel,
-                                onBackClick = { viewModel.navigateBack() }
+                                onBackClick = { viewModel.navigateBack() },
+                                onToggleTheme = { workspaceViewModel.toggleDarkTheme() }
                             )
                         }
 
@@ -380,6 +385,10 @@ fun LexApp(
                             )
                         }
 
+                        AppNavigationScreen.Manual -> {
+                            ManualScreen(lexViewModel = viewModel)
+                        }
+
                         is AppNavigationScreen.FacultyDetail -> {
                             Column(modifier = Modifier.fillMaxSize()) {
                                 FacultyTabBar(
@@ -450,6 +459,16 @@ fun LexApp(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.OutlinedButton(
+                    onClick = {
+                        viewModel.setShowInfoDialog(false)
+                        viewModel.navigateTo(AppNavigationScreen.Manual)
+                    }
+                ) {
+                    Text("Ver Manual")
                 }
             },
             confirmButton = {

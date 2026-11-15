@@ -39,10 +39,9 @@ import com.example.data.db.JudicialEventEntity
 import com.example.data.db.LegalCaseEntity
 import com.example.data.db.SavedCalculationEntity
 import com.example.data.legal.OfficialLegalSources
-import com.example.ui.theme.ChromeBlueAccent
 import com.example.ui.theme.ChromeError
-import com.example.ui.theme.ChromeSuccess
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.LexThemeTokens
 import com.example.util.LegalPdfGenerator
 
 @Composable
@@ -85,7 +84,7 @@ fun ReportesScreen(
                         text = "REPORTE DE ACTIVIDAD LEX IA • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
-                        color = GoldAccent
+                        color = LexThemeTokens.goldText
                     )
                     Text(
                         text = "Estadísticas y Carga de Trabajo Mensual",
@@ -137,13 +136,13 @@ fun ReportesScreen(
                         text = "CARGA DE TRABAJO MENSUAL (ACTUACIONES Y CASOS)",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = ChromeBlueAccent
+                        color = LexThemeTokens.blueText
                     )
                     Spacer(modifier = Modifier.height(14.dp))
 
                     val maxVal = monthlyWorkload.maxOf { it.second }.coerceAtLeast(1).toFloat()
-                    val barColor = GoldAccent
-                    val accentBarColor = ChromeBlueAccent
+                    val barColor = LexThemeTokens.goldText
+                    val accentBarColor = LexThemeTokens.blueText
                     val gridColor = MaterialTheme.colorScheme.outline
 
                     Canvas(
@@ -203,13 +202,13 @@ fun ReportesScreen(
                         text = "ESTADO DE EXPEDIENTES POR RIESGO PROCESAL",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = GoldAccent
+                        color = LexThemeTokens.goldText
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     val riskData = listOf(
                         Triple("Riesgo Alto (Plazos críticos)", highRisk, ChromeError),
-                        Triple("Riesgo Medio (En trámite activo)", medRisk, GoldAccent),
-                        Triple("Riesgo Bajo (Seguimiento regular)", lowRisk, ChromeSuccess)
+                        Triple("Riesgo Medio (En trámite activo)", medRisk, LexThemeTokens.goldText),
+                        Triple("Riesgo Bajo (Seguimiento regular)", lowRisk, LexThemeTokens.successColor)
                     )
                     val total = cases.size.coerceAtLeast(1).toFloat()
                     riskData.forEach { (label, count, color) ->

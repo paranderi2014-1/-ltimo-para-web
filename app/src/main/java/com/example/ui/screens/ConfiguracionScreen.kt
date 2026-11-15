@@ -164,12 +164,21 @@ fun ConfiguracionScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("Tema Oscuro Institucional (Navy & Oro)", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                            Text("Desactiva para vista clara ejecutiva", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                text = if (useDarkTheme) "Modo Oscuro Corporativo (Navy & Oro)" else "Modo Claro Ejecutivo (www.lexiapy.com)",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text("Cambiá al instante entre la vista clara y nocturna", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Switch(
                             checked = useDarkTheme,
-                            onCheckedChange = { useDarkTheme = it },
+                            onCheckedChange = {
+                                useDarkTheme = it
+                                workspaceViewModel.updatePreferences(
+                                    preferences.copy(useDarkTheme = it)
+                                )
+                            },
                             modifier = Modifier.testTag("switch_dark_theme")
                         )
                     }

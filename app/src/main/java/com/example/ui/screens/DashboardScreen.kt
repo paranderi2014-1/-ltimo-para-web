@@ -46,14 +46,19 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.R
 import com.example.data.db.JudicialEventEntity
 import com.example.data.db.LegalCaseEntity
 import com.example.data.db.SavedCalculationEntity
 import com.example.data.legal.OfficialLegalSources
-import com.example.ui.theme.ChromeBlueAccent
 import com.example.ui.theme.ChromeError
-import com.example.ui.theme.ChromeSuccess
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.LexThemeTokens
 
 @Composable
 fun DashboardScreen(
@@ -88,20 +93,36 @@ fun DashboardScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
-                    Text(
-                        text = "TABLERO DE CASOS LEX IA • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = GoldAccent,
-                        letterSpacing = 1.sp
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "Resumen Ejecutivo de Expedientes",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.lex_emblem_scale),
+                            contentDescription = "Emblema Corporativo LEX IA",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "TABLERO DE CASOS LEX IA • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = LexThemeTokens.goldText,
+                                letterSpacing = 1.sp
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = "Resumen Ejecutivo de Expedientes",
+                                style = MaterialTheme.typography.headlineSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "Control centralizado de causas activas, vencimientos perentorios y carga procesal en Paraguay.",
                         fontSize = 12.sp,
@@ -145,7 +166,7 @@ fun DashboardScreen(
                     label = "Expedientes Activos",
                     value = "${cases.size}",
                     icon = Icons.Default.FolderOpen,
-                    accent = ChromeBlueAccent,
+                    accent = LexThemeTokens.blueText,
                     modifier = Modifier.weight(1f).clickable { onNavigateToCasesList() }
                 )
                 DashboardKpiCard(
@@ -167,14 +188,14 @@ fun DashboardScreen(
                     label = "Audiencias / Eventos",
                     value = "${pendingEvents.size}",
                     icon = Icons.Default.CalendarMonth,
-                    accent = GoldAccent,
+                    accent = LexThemeTokens.goldText,
                     modifier = Modifier.weight(1f).clickable { onNavigateToCalendar() }
                 )
                 DashboardKpiCard(
                     label = "Cálculos & Reportes",
                     value = "${calculations.size}",
                     icon = Icons.Default.Assessment,
-                    accent = ChromeSuccess,
+                    accent = LexThemeTokens.successColor,
                     modifier = Modifier.weight(1f).clickable { onNavigateToReports() }
                 )
             }
@@ -204,7 +225,7 @@ fun DashboardScreen(
                             text = "Ver Reporte →",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = ChromeBlueAccent,
+                            color = LexThemeTokens.blueText,
                             modifier = Modifier.clickable { onNavigateToReports() }
                         )
                     }
@@ -280,7 +301,7 @@ fun DashboardScreen(
                     Icon(
                         imageVector = Icons.Default.Gavel,
                         contentDescription = null,
-                        tint = if (item.riesgoNivel.equals("Alto", true)) ChromeError else GoldAccent,
+                        tint = if (item.riesgoNivel.equals("Alto", true)) ChromeError else LexThemeTokens.goldText,
                         modifier = Modifier.size(22.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
@@ -289,7 +310,7 @@ fun DashboardScreen(
                             text = "Exp. ${item.numeroExpediente} • ${item.fuero}",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = ChromeBlueAccent
+                            color = LexThemeTokens.blueText
                         )
                         Text(
                             text = item.caratula,

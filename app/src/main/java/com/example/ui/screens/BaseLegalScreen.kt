@@ -54,11 +54,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.R
 import com.example.data.legal.OfficialLegalSources
 import com.example.data.legal.ParaguayanLawEntry
-import com.example.ui.theme.ChromeBlueAccent
 import com.example.ui.theme.ChromeError
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.LexThemeTokens
 import com.example.viewmodel.AiQueryUiState
 import com.example.viewmodel.LegalAiViewModel
 
@@ -108,18 +113,34 @@ fun BaseLegalScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = "BASE DE LEYES Y JURISPRUDENCIA • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = GoldAccent
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "Digesto Normativo Oficial de Paraguay",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.ExtraBold
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.lex_ia_launcher_fg_1794208179399),
+                            contentDescription = "Escudo Jurídico LEX IA Paraguay",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(52.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "BASE DE LEYES Y JURISPRUDENCIA • ${OfficialLegalSources.PLATFORM_DOMAIN.uppercase()}",
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = LexThemeTokens.goldText
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = "Digesto Normativo Oficial de Paraguay",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "Consultá leyes vigentes, decretos MTESS y fallos de la CSJ con enlaces directos a los 8 portales oficiales.",
                         fontSize = 12.sp,
@@ -145,7 +166,7 @@ fun BaseLegalScreen(
                 text = "PORTALES OFICIALES DE PARAGUAY (8 FUENTES ANCLADAS)",
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                color = ChromeBlueAccent
+                color = LexThemeTokens.blueText
             )
             Spacer(modifier = Modifier.height(6.dp))
             Row(
@@ -170,8 +191,8 @@ fun BaseLegalScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(src.category.uppercase(), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = GoldAccent)
-                                Icon(Icons.Default.OpenInBrowser, contentDescription = src.title, tint = ChromeBlueAccent, modifier = Modifier.size(14.dp))
+                                Text(src.category.uppercase(), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = LexThemeTokens.goldText)
+                                Icon(Icons.Default.OpenInBrowser, contentDescription = src.title, tint = LexThemeTokens.blueText, modifier = Modifier.size(14.dp))
                             }
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(src.title, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
@@ -299,11 +320,11 @@ private fun LawCorpusCard(
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                 }
-                Text(law.category, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = GoldAccent)
+                Text(law.category, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = LexThemeTokens.goldText)
             }
             Spacer(modifier = Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.MenuBook, contentDescription = null, tint = ChromeBlueAccent, modifier = Modifier.size(16.dp))
+                Icon(Icons.Default.MenuBook, contentDescription = null, tint = LexThemeTokens.blueText, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(law.title, fontSize = 14.sp, fontWeight = FontWeight.Bold)
             }

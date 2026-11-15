@@ -50,6 +50,7 @@ sealed class AppNavigationScreen(val routeSlug: String, val breadcrumbLabel: Str
     object Marketplace : AppNavigationScreen("/marketplace", "Marketplace LEX IA")
     object Planes : AppNavigationScreen("/planes", "Planes LEX IA")
     object Contacto : AppNavigationScreen("/contacto", "Contacto LEX IA")
+    object Manual : AppNavigationScreen("/manual", "Manual LEX IA")
     data class FacultyDetail(val faculty: LegalFaculty) : AppNavigationScreen("/${faculty.code}", "LEX IA ${faculty.title}")
 }
 
