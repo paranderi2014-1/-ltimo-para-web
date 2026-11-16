@@ -234,6 +234,40 @@ interface UserPreferencesDao {
     suspend fun savePreferences(prefs: UserPreferencesEntity)
 }
 
+/**
+ * Prompts jurídicos generados y guardados por usuario en LexiaPrompt (/lexiaprompt)
+ */
+@Entity(tableName = "saved_prompts")
+data class SavedPromptEntity(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    val ownerUser: String,
+    val area: String,
+    val promptType: String,
+    val templateId: String,
+    val dateLabel: String,
+    val caseDataSummary: String,
+    val generatedPromptText: String,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+@Dao
+interface SavedPromptDao {
+    @Query("SELECT * FROM saved_prompts ORDER BY createdAt DESC")
+    fun getAllPrompts(): Flow<List<SavedPromptEntity>>
+
+    @Query("SELECT * FROM saved_prompts WHERE ownerUser = :ownerUser ORDER BY createdAt DESC")
+    fun getPromptsByUser(ownerUser: String): Flow<List<SavedPromptEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertPrompt(prompt: SavedPromptEntity): Long
+
+    @Update
+    suspend fun updatePrompt(prompt: SavedPromptEntity)
+
+    @Query("DELETE FROM saved_prompts WHERE id = :id")
+    suspend fun deletePrompt(id: Int)
+}
+
 @Database(
     entities = [
         FacultyRecordEntity::class,
@@ -241,9 +275,10 @@ interface UserPreferencesDao {
         LegalCaseEntity::class,
         JudicialEventEntity::class,
         LegalContactEntity::class,
-        UserPreferencesEntity::class
+        UserPreferencesEntity::class,
+        SavedPromptEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -253,6 +288,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun judicialEventDao(): JudicialEventDao
     abstract fun legalContactDao(): LegalContactDao
     abstract fun userPreferencesDao(): UserPreferencesDao
+    abstract fun savedPromptDao(): SavedPromptDao
 
     companion object {
         @Volatile

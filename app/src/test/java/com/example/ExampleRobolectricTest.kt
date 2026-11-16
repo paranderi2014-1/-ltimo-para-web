@@ -94,4 +94,36 @@ class ExampleRobolectricTest {
         assertTrue(manualPdf.exists())
         assertTrue(manualPdf.length() > 100L)
     }
+
+    @Test
+    fun `room database persists updates and deletes saved prompts per user`() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val dao = db.savedPromptDao()
+            val id = dao.insertPrompt(
+                com.example.data.db.SavedPromptEntity(
+                    ownerUser = "Dra. Pérez",
+                    area = "Civil",
+                    promptType = "Contrato de Alquiler",
+                    templateId = "civil_contrato_alquiler",
+                    dateLabel = "15/11/2026",
+                    caseDataSummary = "Departamento • Asunción",
+                    generatedPromptText = "Actúa como un abogado especializado en Civil paraguayo..."
+                )
+            )
+            assertTrue(id > 0)
+            val list = dao.getPromptsByUser("Dra. Pérez").first()
+            assertEquals(1, list.size)
+            dao.updatePrompt(list.first().copy(promptType = "Contrato de Alquiler Editado"))
+            val updated = dao.getPromptsByUser("Dra. Pérez").first()
+            assertEquals("Contrato de Alquiler Editado", updated.first().promptType)
+            dao.deletePrompt(updated.first().id)
+            assertTrue(dao.getPromptsByUser("Dra. Pérez").first().isEmpty())
+        } finally {
+            db.close()
+        }
+    }
 }

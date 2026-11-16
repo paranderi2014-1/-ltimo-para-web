@@ -51,6 +51,7 @@ sealed class AppNavigationScreen(val routeSlug: String, val breadcrumbLabel: Str
     object Planes : AppNavigationScreen("/planes", "Planes LEX IA")
     object Contacto : AppNavigationScreen("/contacto", "Contacto LEX IA")
     object Manual : AppNavigationScreen("/manual", "Manual LEX IA")
+    object LexiaPrompt : AppNavigationScreen("/lexiaprompt", "LexiaPrompt")
     data class FacultyDetail(val faculty: LegalFaculty) : AppNavigationScreen("/${faculty.code}", "LEX IA ${faculty.title}")
 }
 

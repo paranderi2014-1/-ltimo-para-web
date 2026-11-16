@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Assessment
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Contacts
 import androidx.compose.material.icons.filled.Dashboard
@@ -107,13 +108,14 @@ fun HomeScreenGrid(
     val isDark = LexThemeTokens.isDark
 
     val quickCards = listOf(
+        Triple("LexiaPrompt", "Generador de prompts jurídicos PY", AppNavigationScreen.LexiaPrompt to Icons.Default.AutoAwesome),
         Triple("LEX IA Tablero", "Resumen de casos activos", AppNavigationScreen.Dashboard to Icons.Default.Dashboard),
         Triple("LEX IA Base Legal", "Leyes y portales oficiales PY", AppNavigationScreen.BaseLegal to Icons.Default.AccountBalance),
-        Triple("LEX IA Manual de Uso", "Guía y funciones paso a paso", AppNavigationScreen.Manual to Icons.Default.MenuBook),
-        Triple("LEX IA Calendario", "Audiencias y vencimientos", AppNavigationScreen.CalendarioJudicial to Icons.Default.CalendarMonth)
+        Triple("LEX IA Manual de Uso", "Guía y funciones paso a paso", AppNavigationScreen.Manual to Icons.Default.MenuBook)
     )
 
     val platformModules = listOf(
+        PlatformModuleCardData("lexiaprompt", "LEX IA LexiaPrompt", "14 plantillas y 7 áreas (/lexiaprompt)", Icons.Default.AutoAwesome, AppNavigationScreen.LexiaPrompt, false),
         PlatformModuleCardData("manual", "LEX IA Manual Completo", "Instrucciones y guía (/manual)", Icons.Default.MenuBook, AppNavigationScreen.Manual, false),
         PlatformModuleCardData("dashboard", "LEX IA Tablero de Casos", "KPIs y vencimientos (/dashboard)", Icons.Default.Dashboard, AppNavigationScreen.Dashboard, true),
         PlatformModuleCardData("expedientes", "LEX IA Expedientes", "Búsqueda y filtros (/expedientes)", Icons.Default.FolderOpen, AppNavigationScreen.Expedientes, true),
@@ -153,12 +155,13 @@ fun HomeScreenGrid(
                     // Corporate banner image matching Light/Dark mode
                     Image(
                         painter = painterResource(
-                            id = if (isDark) R.drawable.lex_banner_chrome else R.drawable.lex_banner_light
+                            id = if (isDark) R.drawable.lex_ia_launcher_fg_1794208179399 else R.drawable.lex_banner_light
                         ),
                         contentDescription = "Identidad Corporativa LEX IA Paraguay",
-                        contentScale = ContentScale.Crop,
+                        contentScale = if (isDark) ContentScale.Fit else ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxWidth()
+                            .background(if (isDark) NavyDarkSurface else Color.Transparent)
                             .height(104.dp)
                     )
 

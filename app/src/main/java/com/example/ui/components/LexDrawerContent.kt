@@ -104,6 +104,7 @@ fun LexDrawerContent(
     val platformItems = listOf(
         DrawerNavItem("Inicio LEX IA", Icons.Default.Home, AppNavigationScreen.HomeGrid, "nav_inicio"),
         DrawerNavItem("Asistente IA Lexia", Icons.Default.AutoAwesome, AppNavigationScreen.LexiaChat, "nav_asistente"),
+        DrawerNavItem("LexiaPrompt (/lexiaprompt)", Icons.Default.Description, AppNavigationScreen.LexiaPrompt, "nav_lexiaprompt"),
         DrawerNavItem("Manual de Uso (/manual)", Icons.Default.MenuBook, AppNavigationScreen.Manual, "nav_manual"),
         DrawerNavItem("Documentos LEX IA", Icons.Default.Description, AppNavigationScreen.Documentos, "nav_documentos"),
         DrawerNavItem("Base de Leyes (/base-legal)", Icons.Default.AccountBalance, AppNavigationScreen.BaseLegal, "nav_base_legal"),

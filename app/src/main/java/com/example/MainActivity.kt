@@ -62,6 +62,7 @@ import com.example.ui.screens.HonorariosScreen
 import com.example.ui.screens.JurisprudenciaScreen
 import com.example.ui.screens.LexiaChatScreen
 import com.example.ui.screens.LexiaLiveScreen
+import com.example.ui.screens.LexiaPromptScreen
 import com.example.ui.screens.ManualScreen
 import com.example.ui.screens.MarketplaceLexIaScreen
 import com.example.ui.screens.NuevoCasoScreen
@@ -75,6 +76,7 @@ import com.example.viewmodel.AppNavigationScreen
 import com.example.viewmodel.CalculatorViewModel
 import com.example.viewmodel.LegalAiViewModel
 import com.example.viewmodel.LexViewModel
+import com.example.viewmodel.LexiaPromptViewModel
 import com.example.viewmodel.WorkspaceViewModel
 import kotlinx.coroutines.launch
 
@@ -84,6 +86,7 @@ class MainActivity : ComponentActivity() {
     private val calculatorViewModel: CalculatorViewModel by viewModels()
     private val legalAiViewModel: LegalAiViewModel by viewModels()
     private val workspaceViewModel: WorkspaceViewModel by viewModels()
+    private val lexiaPromptViewModel: LexiaPromptViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,7 +99,8 @@ class MainActivity : ComponentActivity() {
                     viewModel = viewModel,
                     calculatorViewModel = calculatorViewModel,
                     legalAiViewModel = legalAiViewModel,
-                    workspaceViewModel = workspaceViewModel
+                    workspaceViewModel = workspaceViewModel,
+                    lexiaPromptViewModel = lexiaPromptViewModel
                 )
             }
         }
@@ -108,7 +112,8 @@ fun LexApp(
     viewModel: LexViewModel,
     calculatorViewModel: CalculatorViewModel,
     legalAiViewModel: LegalAiViewModel,
-    workspaceViewModel: WorkspaceViewModel
+    workspaceViewModel: WorkspaceViewModel,
+    lexiaPromptViewModel: LexiaPromptViewModel
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -387,6 +392,13 @@ fun LexApp(
 
                         AppNavigationScreen.Manual -> {
                             ManualScreen(lexViewModel = viewModel)
+                        }
+
+                        AppNavigationScreen.LexiaPrompt -> {
+                            LexiaPromptScreen(
+                                promptViewModel = lexiaPromptViewModel,
+                                preferences = preferences
+                            )
                         }
 
                         is AppNavigationScreen.FacultyDetail -> {

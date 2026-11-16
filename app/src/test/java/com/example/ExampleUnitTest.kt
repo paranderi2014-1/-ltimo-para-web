@@ -185,7 +185,7 @@ class ExampleUnitTest {
     @Test
     fun testCompleteLegalManualData() {
         val sections = com.example.data.legal.LegalManualData.sections
-        assertEquals(8, sections.size)
+        assertEquals(9, sections.size)
         assertTrue(sections.all { it.meaning.isNotBlank() && it.containsList.isNotEmpty() && it.howToUseSteps.isNotEmpty() })
         val allHints = sections.joinToString(" ") { it.routeHint }
         assertTrue(allHints.contains("/dashboard"))
@@ -195,6 +195,43 @@ class ExampleUnitTest {
         assertTrue(allHints.contains("/contactos"))
         assertTrue(allHints.contains("/reportes"))
         assertTrue(allHints.contains("/configuracion"))
+        assertTrue(allHints.contains("/lexiaprompt"))
+    }
+
+    @Test
+    fun testLexiaPromptCatalogAndBuilder() {
+        assertEquals(7, com.example.data.legal.LexiaPromptArea.entries.size)
+        assertEquals(14, com.example.data.legal.LexiaPromptCatalog.templates.size)
+        assertEquals(8, com.example.data.legal.LexiaPromptCatalog.officialVerificationPortals.size)
+        assertEquals(4, com.example.data.legal.LexiaPromptCatalog.goldenRules.size)
+        assertTrue(
+            com.example.data.legal.LexiaPromptArea.entries.all { area ->
+                com.example.data.legal.LexiaPromptCatalog.templates.count { it.area == area } == 2
+            }
+        )
+
+        val alquiler = com.example.data.legal.LexiaPromptCatalog.templates.first { it.id == "civil_contrato_alquiler" }
+        val prompt = com.example.data.legal.LexiaPromptEngine.buildPrompt(
+            template = alquiler,
+            fieldValues = mapOf(
+                "tipo_inmueble" to "Departamento",
+                "datos_arrendador" to "A.B.",
+                "datos_arrendatario" to "C.D.",
+                "monto_alquiler_gs" to "Gs. 3.000.000",
+                "duracion_contrato" to "12 meses",
+                "ubicacion_inmueble" to "Asunción",
+                "deposito_garantia" to "Gs. 3.000.000",
+                "uso_destinado" to "Vivienda"
+            ),
+            selectedRole = "Abogado litigante",
+            customNormReference = ""
+        )
+        assertTrue(prompt.contains("Actúa como un abogado especializado en Civil paraguayo"))
+        assertTrue(prompt.contains("https://www.bacn.gov.py/leyes-paraguayas"))
+        assertTrue(prompt.contains("https://www.csj.gov.py/legislacion/"))
+        assertTrue(prompt.contains("No inventes jurisprudencia"))
+        assertTrue(prompt.contains(com.example.data.legal.LexiaPromptCatalog.FINAL_WARNING_LINE))
+        assertTrue(prompt.contains(com.example.data.legal.LexiaPromptCatalog.MANDATORY_REMINDER_LINE))
     }
 }
 

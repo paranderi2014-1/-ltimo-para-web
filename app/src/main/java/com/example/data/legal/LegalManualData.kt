@@ -204,6 +204,27 @@ object LegalManualData {
             ),
             legalBasis = "Ley 1183/85, Ley 1334/98, Dec. 1989/24, Ley 7593/25",
             targetScreen = AppNavigationScreen.Documentos
+        ),
+        ManualSectionGuide(
+            id = "lexiaprompt_manual",
+            number = "09",
+            title = "LexiaPrompt — Generador de Prompts Jurídicos PY",
+            category = "Inicio e IA",
+            routeHint = "/lexiaprompt",
+            meaning = "Ingeniería de prompts jurídicos para profesionales del derecho en Paraguay. No redacta escritos definitivos por sí mismo, sino que construye instrucciones estructuradas, verificables y anti-alucinación listas para copiar en ChatGPT, Claude o Gemini.",
+            containsList = listOf(
+                "Generador guiado en 4 pasos (7 Áreas del Derecho, 14 Plantillas Profesionales, Detalles del Caso con validación obligatoria, y Prompt Final listo para copiar).",
+                "Biblioteca de 14 plantillas con buscador, filtros por área y vista previa de qué incluye y campos requeridos.",
+                "Mis Prompts Guardados en base de datos por usuario con opciones para buscar, ver, editar, copiar y eliminar.",
+                "Bloque dedicado a las 8 Fuentes Oficiales de Verificación, Guía Ética (Qué NO y Qué SÍ hacer), 4 Reglas de Oro y Consejo del Día rotativo."
+            ),
+            howToUseSteps = listOf(
+                "Entrá a LexiaPrompt (/lexiaprompt) desde la portada o menú lateral y elegí 'Crear Mi Primer Prompt' o 'Ver Plantillas'.",
+                "Completá los 4 pasos: Área del Derecho, Plantilla específica, Detalles obligatorios del caso y generación del Prompt.",
+                "Usá 'Copiar Prompt' para llevar la instrucción verificable a tu IA externa o 'Guardar Prompt' para conservarlo en Mis Prompts."
+            ),
+            legalBasis = "BACN, Poder Judicial y CSJ Paraguay • Supervisión Humana Primero",
+            targetScreen = AppNavigationScreen.LexiaPrompt
         )
     )
 }

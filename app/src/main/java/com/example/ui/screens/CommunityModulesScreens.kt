@@ -3,6 +3,7 @@ package com.example.ui.screens
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,12 +49,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import com.example.R
 import com.example.data.legal.OfficialLegalSources
 import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.LexThemeTokens
+import com.example.ui.theme.NavyDarkSurface
 import com.example.viewmodel.AppNavigationScreen
 import com.example.viewmodel.LexViewModel
 
@@ -220,11 +223,14 @@ fun PlanesLexIaScreen(
             ) {
                 Image(
                     painter = painterResource(
-                        id = if (LexThemeTokens.isDark) R.drawable.lex_banner_chrome else R.drawable.lex_banner_light
+                        id = if (LexThemeTokens.isDark) R.drawable.lex_ia_launcher_fg_1794208179399 else R.drawable.lex_banner_light
                     ),
                     contentDescription = "Planes Corporativos LEX IA",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxWidth().height(92.dp)
+                    contentScale = if (LexThemeTokens.isDark) ContentScale.Fit else ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(if (LexThemeTokens.isDark) NavyDarkSurface else Color.Transparent)
+                        .height(92.dp)
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))

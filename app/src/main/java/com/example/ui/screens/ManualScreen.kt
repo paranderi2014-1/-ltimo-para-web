@@ -119,12 +119,13 @@ fun ManualScreen(
                 Column {
                     Image(
                         painter = painterResource(
-                            id = if (LexThemeTokens.isDark) R.drawable.lex_banner_chrome else R.drawable.lex_banner_light
+                            id = if (LexThemeTokens.isDark) R.drawable.lex_ia_launcher_fg_1794208179399 else R.drawable.lex_banner_light
                         ),
                         contentDescription = "Banner corporativo LEX IA Paraguay",
-                        contentScale = ContentScale.Crop,
+                        contentScale = if (LexThemeTokens.isDark) ContentScale.Fit else ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxWidth()
+                            .background(if (LexThemeTokens.isDark) NavyDarkSurface else Color.Transparent)
                             .height(110.dp)
                     )
                     Column(
